@@ -1,4 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     package="com.kidspilot.kidspilot">
     
     <!-- 인터넷 및 네트워크 권한 -->
@@ -7,15 +8,16 @@
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
     <uses-permission android:name="android.permission.CHANGE_WIFI_STATE"/>
     
-    <!-- 카메라 및 마이크 권한 (WebRTC용) -->
+    <!-- 카메라 및 마이크 권한 (QR 스캔 및 화면 공유용) -->
     <uses-permission android:name="android.permission.CAMERA"/>
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
     
     <!-- 화면 녹화 권한 (Android 5.0+) -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
-    <!-- Android 14+ only -->
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" android:minSdkVersion="34"/>
+    <!-- Android 14+ (API 34+): FOREGROUND_SERVICE_MEDIA_PROJECTION 필수 -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" 
+        tools:targetApi="34"/>
     
     <!-- 백그라운드 실행 권한 -->
     <uses-permission android:name="android.permission.WAKE_LOCK"/>
